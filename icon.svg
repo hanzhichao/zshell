@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <!-- Background gradient: deep midnight navy -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e2346"/>
+      <stop offset="100%" stop-color="#0b0d1e"/>
+    </linearGradient>
+
+    <!-- Z gradient: sky → indigo -->
+    <linearGradient id="zg" x1="200" y1="220" x2="824" y2="804" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+
+    <!-- Soft glow around Z -->
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Background shape for clipping -->
+    <clipPath id="rounded">
+      <rect width="1024" height="1024" rx="224"/>
+    </clipPath>
+  </defs>
+
+  <!-- Rounded-square background -->
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+
+  <!-- Subtle inner vignette ring -->
+  <rect width="1024" height="1024" rx="224" fill="none"
+        stroke="#3b82f6" stroke-width="3" opacity="0.25"/>
+
+  <!-- Subtle horizontal scan-line texture (very faint) -->
+  <g clip-path="url(#rounded)" opacity="0.04">
+    <line x1="0" y1="150" x2="1024" y2="150" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="300" x2="1024" y2="300" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="450" x2="1024" y2="450" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="600" x2="1024" y2="600" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="750" x2="1024" y2="750" stroke="white" stroke-width="1"/>
+    <line x1="0" y1="900" x2="1024" y2="900" stroke="white" stroke-width="1"/>
+  </g>
+
+  <!-- ── Z letterform ──
+       Top bar:    y 220–340  (height 120)
+       Diagonal:  (824,340) → (450,684)  /  (574,340) → (200,684)
+       Bottom bar: y 684–804  (height 120)
+  -->
+  <polygon
+    points="200,220 824,220 824,340 450,684 824,684 824,804 200,804 200,684 574,340 200,340"
+    fill="url(#zg)"
+    filter="url(#glow)"
+  />
+</svg>
