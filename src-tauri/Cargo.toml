@@ -21,11 +21,11 @@ tauri-plugin-sql = { version = "2", features = ["sqlite"] }
 tauri-plugin-fs = "2"
 tauri-plugin-dialog = "2"
 ssh2 = "0.9"
-aes-gcm = "0.10"
-rand = "0.8"
-base64 = "0.22"
+aes-gcm = "0.11"
+rand = "0.10"
+base64 = "0.23"
 uuid = { version = "1", features = ["v4"] }
-dirs = "5"
+dirs = "6"
 
 [features]
 default = ["custom-protocol"]
